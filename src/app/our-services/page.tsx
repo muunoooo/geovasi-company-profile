@@ -1,38 +1,36 @@
-import Card from "@/components/UI/card";
+import ServiceCard from "@/components/UI/card";
+
 import Wrapper from "@/components/wrapper";
-import { getServices } from "@/libs/blog";
-import { IServices } from "@/types/blog";
+import { services } from "@/data/services";
 
-export default async function servicesPage() {
-  const data: IServices[] = await getServices();
-
+export default function ServicesPage() {
   return (
-    <div
-      className="hero bg-base-100 min-h-screen"
-      style={{
-        backgroundImage: "url('/svg/waveAboutUs1.svg')",
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-      }}
-    >
+    <section className="relative min-h-screen bg-slate-950 text-white py-24 overflow-hidden">
+      <div className="absolute inset-0 bg-[url('/svg/waveAboutUs1.svg')] bg-cover bg-center opacity-10" />
+
       <Wrapper>
-        <div className="flex flex-col justify-center items-center text-center my-10">
-          <div className="text-3xl md:text-4xl font-bold mb-8"><span className="text-[#2596be]">Our</span> Services</div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-            {data.map((item, idx) => (
-              <div key={idx}>
-                <Card
-                  title={item.fields.title}
-                  slug={item.fields.slug}
-                  image={item.fields.thumbnail.fields.file.url}
-                  input={item.fields.input}
-                  output={item.fields.output}
-                />
-              </div>
+        <div className="relative z-10">
+          <div className="max-w-3xl mx-auto text-center mb-16">
+            <p className="text-cyan-400 font-semibold uppercase tracking-widest mb-4">
+              Our Services
+            </p>
+            <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">
+              Smart Solutions for Modern Operational Excellence
+            </h1>
+            <p className="text-slate-300 text-lg leading-relaxed">
+              We deliver technology-driven services designed to optimize
+              workflows, improve decision-making, and empower businesses through
+              precision and innovation.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
+            {services.map((service) => (
+              <ServiceCard key={service.slug} {...service} />
             ))}
           </div>
         </div>
       </Wrapper>
-    </div>
+    </section>
   );
 }

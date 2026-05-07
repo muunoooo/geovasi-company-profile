@@ -1,72 +1,84 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { Menu } from "lucide-react";
+import { usePathname } from "next/navigation";
+
+const navItems = [
+  { name: "Home", href: "/" },
+  { name: "About Us", href: "/about-us" },
+  { name: "Our Services", href: "/our-services" },
+  { name: "Our Team", href: "/our-team" },
+];
 
 export default function Navbar() {
+  const pathname = usePathname();
+
   return (
-    <div className="navbar bg-gray-800 dark:text-white text-white">
-      <div className="flex-1">
-        <Link href={"/"} aria-label="Go to Geovasi Home Page">
+    <header className="sticky top-0 z-50 w-full border-b border-slate-800/50 bg-slate-950/85 backdrop-blur-xl text-white">
+      <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8 py-4">
+        <Link
+          href="/"
+          aria-label="Go to Geovasi Home Page"
+          className="flex items-center"
+        >
           <Image
-            src={"/navbar/logo.png"}
+            src="/navbar/logo.png"
             alt="Geovasi Logo"
-            width={200}
-            height={40}
-            className="hidden md:block w-28 md:w-48 lg:w-52 md:pl-5"
-            aria-label="Geovasi Home Page"
+            width={220}
+            height={50}
+            priority
+            className="hidden md:block h-auto w-36 lg:w-44"
+          />
+
+          <Image
+            src="/navbar/Logo Kecil.png"
+            alt="Geovasi Logo Small"
+            width={70}
+            height={70}
+            priority
+            className="block md:hidden h-14 w-14 object-contain"
           />
         </Link>
 
-        <Link href={"/"} aria-label="Go to Geovasi Home Page">
-          <Image
-            src={"/navbar/Logo Kecil.png"}
-            alt="Geovasi Logo Small"
-            width={200}
-            height={40}
-            className="block md:hidden w-20 h-20 object-contain"
-            aria-label="Geovasi Home Page"
-          />
-        </Link>
-      </div>
-      <div className="flex-none">
-        <ul className="menu menu-horizontal px-1 gap-2 sm:gap-4 md:gap-6">
-          <li>
-            <Link
-              href={"/"}
-              className="px-2 sm:px-3 md:px-4 lg:text-lg font-bold"
-              aria-label="Go to Geovasi Home Page"
-            >
-              Home
-            </Link>
-          </li>
-          <li>
-            <Link
-              href={"/about-us"}
-              className="px-2 sm:px-3 md:px-4 lg:text-lg font-bold"
-              aria-label="Go to Geovasi About Us Page"
-            >
-              About Us
-            </Link>
-          </li>
-          <li>
-            <Link
-              href={"/our-services"}
-              className="px-2 sm:px-3 md:px-4 lg:text-lg font-bold"
-              aria-label="Go to Geovasi Our Services Page"
-            >
-              Our Services
-            </Link>
-          </li>
-          <li>
-            <Link
-              href={"/our-team"}
-              className="px-2 sm:px-3 md:px-4 lg:text-lg font-bold"
-              aria-label="Go to Geovasi Our Team Page"
-            >
-              Our Team
-            </Link>
-          </li>
-        </ul>
-      </div>
-    </div>
+        <div className="hidden md:flex items-center gap-2 lg:gap-4">
+          {navItems.map((item) => {
+            const isActive =
+              pathname === item.href ||
+              (item.href !== "/" && pathname.startsWith(item.href));
+
+            return (
+              <Link
+                key={item.name}
+                href={item.href}
+                className={`rounded-xl px-4 py-2 text-sm lg:text-base font-medium transition ${
+                  isActive
+                    ? "bg-cyan-500/15 text-cyan-300 border border-cyan-400/30"
+                    : "text-slate-200 hover:bg-cyan-500/10 hover:text-cyan-300"
+                }`}
+              >
+                {item.name}
+              </Link>
+            );
+          })}
+
+          <Link
+            href="/contact"
+            className={`ml-3 rounded-xl px-5 py-2.5 text-sm font-semibold transition ${
+              pathname === "/contact"
+                ? "bg-cyan-400 text-slate-950"
+                : "bg-cyan-500 text-white hover:bg-cyan-400"
+            }`}
+          >
+            Contact Us
+          </Link>
+        </div>
+
+        <button className="md:hidden rounded-xl border border-slate-700 p-2 text-slate-200 hover:bg-slate-800 transition">
+          <Menu className="h-6 w-6" />
+        </button>
+      </nav>
+    </header>
   );
 }

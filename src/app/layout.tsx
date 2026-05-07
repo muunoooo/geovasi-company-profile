@@ -4,8 +4,6 @@ import Navbar from "@/components/UI/navbar";
 import { Source_Sans_3 } from "next/font/google";
 import Footer from "@/components/UI/footer";
 
-
-
 const sans = Source_Sans_3({
   subsets: ["latin"],
   display: "swap",

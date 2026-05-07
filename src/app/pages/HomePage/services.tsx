@@ -1,66 +1,59 @@
 import Wrapper from "@/components/wrapper";
 import Link from "next/link";
 
+const featuredServices = [
+  "ERT Survey",
+  "GPR Survey",
+  "Aerial Mapping (sUAV/Drone)",
+  "Web & Mobile Applications (Dashboard)",
+  "Tracking Process",
+  "Telemetry",
+];
+
 export default function Services() {
   return (
-    <div className="w-auto h-auto md:h-[400px] bg-[#05141b] flex flex-col justify-center">
+    <section className="relative overflow-hidden bg-slate-950 py-24 text-white">
       <Wrapper>
-        <div className="text-center md:mt-10">
-          <div>
-            <Link
-              href={"/our-services"}
-              className="text-2xl md:text-4xl hover:bg-black hover:text-white transition-all duration-200 ease-in-out px-2 rounded-md"
-              aria-label="Geovasi services overview"
-            >
-              What does{" "}
-              <span className="text-4xl md:text-5xl text-white font-extrabold hover:text-white">
-                Geovasi
-              </span>{" "}
-              do?
-            </Link>
+        <div className="relative z-10">
+          <div className="max-w-4xl mx-auto text-center mb-16">
+            <p className="mb-4 text-sm font-semibold uppercase tracking-[0.3em] text-cyan-400">
+              Our Expertise
+            </p>
+
+            <h2 className="text-4xl md:text-6xl font-bold leading-tight">
+              What does <span className="text-cyan-400">Geovasi</span> do?
+            </h2>
+
+            <p className="mt-6 text-lg md:text-2xl text-slate-300 leading-relaxed">
+              Delivering advanced geoscience, smart mining, and digital
+              operational solutions to help businesses optimize performance,
+              safety, and innovation.
+            </p>
           </div>
 
-          <div className="flex flex-col md:flex-row gap-2 justify-center items-center mt-4 text-white">
-            <div className="card-body card bg-[#45daf8] w-72 hover:scale-105">
-              <p className="card-title text-center md:h-[90px] text-[#071e26] font-bold">
-                ERT Survey
-              </p>
-            </div>
-            <div className="card-body card bg-[#45daf8] w-72 hover:scale-105">
-              <p className="card-title text-center md:h-[90px] text-[#071e26] font-bold">
-                GPR Survey
-              </p>
-            </div>
-            <div className="card-body card bg-[#45daf8] w-72 hover:scale-105">
-              <p className="card-title text-start md:text-center md:h-[90px] text-[#071e26] font-bold">
-                Aerial Mapping (sUAV/Drone)
-              </p>
-            </div>
-            <div className="card-body card bg-[#45daf8] w-72 hover:scale-105 md:w-auto">
-              <p className="card-title text-start md:text-center md:h-[90px] text-[#071e26] font-bold">
-                Web & Mobile Applications (Dashboard)
-              </p>
-            </div>
-            <div className="card-body card bg-[#45daf8] w-72 hover:scale-105">
-              <p className="card-title text-center md:h-[90px] text-[#071e26] font-bold">
-                Tracking Process
-              </p>
-            </div>
-            <div className="card-body card bg-[#45daf8] w-72 hover:scale-105">
-              <p className="card-title text-center md:h-[90px] text-[#071e26] font-bold">
-                Telemetry
-              </p>
-            </div>
-            <div>
-              <Link href={"/our-services"} aria-label="geovasi services">
-                <button className="btn bg-black text-white hover:bg-[#2596be]">
-                  More Detail
-                </button>
-              </Link>
-            </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+            {featuredServices.map((service, idx) => (
+              <div
+                key={idx}
+                className="group rounded-3xl border border-slate-800 bg-slate-900/70 p-8 text-center shadow-lg backdrop-blur-sm transition duration-500 hover:-translate-y-2 hover:border-cyan-400/40 hover:bg-slate-900"
+              >
+                <h3 className="text-xl font-semibold text-cyan-300 leading-snug">
+                  {service}
+                </h3>
+              </div>
+            ))}
+          </div>
+
+          <div className="text-center">
+            <Link
+              href="/our-services"
+              className="inline-flex rounded-2xl bg-cyan-500 px-8 py-4 text-sm font-semibold text-white shadow-lg transition hover:bg-cyan-400"
+            >
+              Explore All Services
+            </Link>
           </div>
         </div>
       </Wrapper>
-    </div>
+    </section>
   );
 }

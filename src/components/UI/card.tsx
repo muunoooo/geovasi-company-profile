@@ -1,44 +1,61 @@
 import Image from "next/image";
 import Link from "next/link";
 
-interface ICardServices {
+interface ServiceCardProps {
   title: string;
-  image: string;
   slug: string;
-  input: string;
-  output: string;
+  image: string;
+  tagline: string;
+  shortDescription: string;
+  benefits: string[];
 }
 
-export default function Card({ title, image, slug, input, output }: ICardServices) {
+export default function ServiceCard({
+  title,
+  slug,
+  image,
+  tagline,
+  shortDescription,
+  benefits,
+}: ServiceCardProps) {
   return (
-    <div className="bg-black border flex flex-col justify-center items-center object-center border-gray-200 rounded-lg shadow w-[200px] h-[440px] hover:scale-95">
-      <div className="relative w-full h-[200px]">
+    <div className="group relative overflow-hidden rounded-3xl border border-slate-200/10 bg-white/5 backdrop-blur-sm shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2">
+      <div className="relative h-56 w-full overflow-hidden">
         <Image
-          className="rounded-t-lg object-cover"
-          src={`https:${image}`}
+          src={image}
           alt={title}
           fill
-          priority
-          fetchPriority="high" 
+          className="object-cover transition-transform duration-700 group-hover:scale-110"
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
         />
+        <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/40 to-transparent" />
+        <div className="absolute bottom-4 left-4 right-4">
+          <p className="text-sm font-medium text-cyan-300 mb-2">{tagline}</p>
+          <h3 className="text-2xl font-bold text-white">{title}</h3>
+        </div>
       </div>
-      <div className="p-4">
-        <h5 className="mb-2 text-lg font-extrabold tracking-tight text-[#009c9b] line-clamp-1">
-          {title}
-        </h5>
-        <p className="text-sm">
-          <span className="text-white">Input</span> : {input}
+
+      <div className="p-6 flex flex-col gap-5">
+        <p className="text-slate-300 text-sm leading-relaxed min-h-[72px]">
+          {shortDescription}
         </p>
-        <p className="text-sm">
-          <span className="text-white">Output</span> : {output}
-        </p>
+
+        <div className="flex flex-wrap gap-2">
+          {benefits.slice(0, 3).map((benefit, idx) => (
+            <span
+              key={idx}
+              className="rounded-full bg-cyan-500/10 border border-cyan-400/20 px-3 py-1 text-xs text-cyan-200"
+            >
+              {benefit}
+            </span>
+          ))}
+        </div>
 
         <Link
           href={`/our-services/${slug}`}
-          className="inline-flex items-center px-3 py-2 text-sm font-medium text-center text-white bg-teal-700 rounded-lg hover:bg-teal-800 focus:ring-4 focus:outline-none focus:ring-teal-300 dark:bg-teal-600 dark:hover:bg-teal-700 dark:focus:ring-teal-800"
-          aria-label={`Read more about ${title}`}
+          className="inline-flex items-center justify-center rounded-xl bg-cyan-500 px-5 py-3 text-sm font-semibold text-white transition hover:bg-cyan-400"
         >
-          Read more about {title}
+          Explore Service
         </Link>
       </div>
     </div>

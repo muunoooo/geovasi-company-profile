@@ -1,18 +1,11 @@
-import { Document } from "@contentful/rich-text-types";
-
-export interface IServices {
-  fields: {
-    title: string;
-    ourServices: Document;
-    slug: string;
-    input: string;
-    output: string;
-    thumbnail: {
-      fields: {
-        file: {
-          url: string;
-        };
-      };
-    };
-  };
+export interface IService {
+  title: string;
+  slug: string;
+  image: string;
+  tagline: string;
+  shortDescription: string;
+  overview: string;
+  input: string;
+  output: string;
+  benefits: string[];
 }

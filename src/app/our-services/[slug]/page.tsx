@@ -1,106 +1,99 @@
-import Wrapper from "@/components/wrapper";
-import { getServices, getServicesgSLug } from "@/libs/blog";
-import { IServices } from "@/types/blog";
-import {
-  documentToReactComponents,
-  Options,
-} from "@contentful/rich-text-react-renderer";
-import { BLOCKS, MARKS } from "@contentful/rich-text-types";
 import Image from "next/image";
-import Link from "next/link";
+import { notFound } from "next/navigation";
+import Wrapper from "@/components/wrapper";
+import { services } from "@/data/services";
 
-export const generateStaticParams = async () => {
-  const services: IServices[] = await getServices();
-
-  return services.map((item) => ({
-    slug: item.fields.slug,
+export async function generateStaticParams() {
+  return services.map((service) => ({
+    slug: service.slug,
   }));
-};
-
-export async function generateMetadata({
-  params,
-}: {
-  params: { slug: string };
-}) {
-  const services: IServices = await getServicesgSLug(params.slug);
-
-  return {
-    title: services.fields.title,
-    openGraph: {
-      images: [`https:${services.fields.thumbnail.fields.file.url}`],
-    },
-  };
 }
 
-export default async function BlogDetail({
+export default async function ServiceDetailPage({
   params,
 }: {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }) {
-  const services: IServices = await getServicesgSLug(params.slug);
+  const { slug } = await params;
 
-  const options: Options = {
-    renderMark: {
-      [MARKS.ITALIC]: (text) => <span className="italic">{text}</span>,
-    },
-    renderNode: {
-      [BLOCKS.PARAGRAPH]: (node, children) => (
-        <p className="my-4">{children}</p>
-      ),
-      [BLOCKS.HEADING_3]: (node, children) => (
-        <h2 className="text-2xl my-4 font-bold text-white">{children}</h2>
-      ),
-    },
-  };
+  const service = services.find((item) => item.slug === slug);
 
+  if (!service) return notFound();
   return (
-    <Wrapper>
-      <div className="flex mt-6 mx-5">
-        <div className="flex-1 max-md:hidden sticky top-[100px]">
-          <div className="flex flex-row gap-2">
-            <Link
-              href={"/our-services"}
-              className="fixed top-[100px] font-bold"
-              aria-label="geovasi services"
+    <section className="bg-slate-950 text-white min-h-screen py-20">
+      <Wrapper>
+        <div className="max-w-6xl mx-auto">
+          <div className="grid lg:grid-cols-2 gap-14 items-center mb-20">
+            <div>
+              <p className="text-cyan-400 uppercase tracking-widest font-semibold mb-4">
+                Our Expertise
+              </p>
+              <h1 className="text-4xl md:text-6xl font-bold mb-6">
+                {service.title}
+              </h1>
+              <p className="text-xl text-slate-300 mb-6">{service.tagline}</p>
+              <p className="text-slate-300 leading-relaxed text-lg">
+                {service.overview}
+              </p>
+            </div>
+
+            <div className="relative h-[420px] rounded-3xl overflow-hidden shadow-2xl">
+              <Image
+                src={service.image}
+                alt={service.title}
+                fill
+                className="object-cover"
+              />
+            </div>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-10 mb-16">
+            <div className="rounded-3xl border border-slate-800 bg-slate-900 p-8">
+              <h2 className="text-2xl font-bold mb-4 text-cyan-300">
+                Technologies & Inputs
+              </h2>
+              <p className="text-slate-300 leading-relaxed">{service.input}</p>
+            </div>
+
+            <div className="rounded-3xl border border-slate-800 bg-slate-900 p-8">
+              <h2 className="text-2xl font-bold mb-4 text-cyan-300">
+                Deliverables & Outputs
+              </h2>
+              <p className="text-slate-300 leading-relaxed">{service.output}</p>
+            </div>
+          </div>
+
+          <div className="rounded-3xl border border-slate-800 bg-slate-900 p-10 mb-16">
+            <h2 className="text-3xl font-bold mb-8">Key Benefits</h2>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {service.benefits.map((benefit, idx) => (
+                <div
+                  key={idx}
+                  className="rounded-2xl bg-slate-800 p-4 text-slate-200"
+                >
+                  {benefit}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="text-center">
+            <h3 className="text-3xl font-bold mb-4">
+              Ready to optimize your operations?
+            </h3>
+            <p className="text-slate-300 mb-8 max-w-2xl mx-auto">
+              Partner with Geovasi to unlock smarter systems, better visibility,
+              and measurable business outcomes.
+            </p>
+            <a
+              href="/contact"
+              className="inline-flex rounded-xl bg-cyan-500 px-8 py-4 font-semibold hover:bg-cyan-400 transition"
             >
-              {" "}
-              back to services
-            </Link>
+              Contact Us
+            </a>
           </div>
         </div>
-        <div className="flex-[2] box-content pr-56 max-lg:pr-0">
-          <div className="md:hidden flex flex-row gap-2">
-            <Link
-              href={"/our-services"}
-              className="sticky top-[100px] font-bold"
-              aria-label="geovasi services"
-            >
-              {" "}
-              back home
-            </Link>
-          </div>
-          <div className="text-3xl max-md:text-2xl font-bold my-4">
-            {services.fields.title}
-          </div>
-          <div className="h-[400px] max-md:h-[300px] max-sm:h-[250px] w-full relative my-4">
-            <Image
-              src={`https:${services.fields.thumbnail.fields.file.url}`}
-              alt={services.fields.slug}
-              fill
-              className="object-fill"
-              priority
-            />
-          </div>
-          <div>
-            {documentToReactComponents(services.fields.ourServices, options)}
-          </div>
-          <div className="md:hidden">
-            <Link href={"/our-services"} aria-label="geovasi services">
-              <button className="btn glass">Back To Services</button>
-            </Link>
-          </div>
-        </div>
-      </div>
-    </Wrapper>
+      </Wrapper>
+    </section>
   );
 }
