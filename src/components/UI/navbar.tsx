@@ -2,8 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Menu } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { usePathname } from "next/navigation";
+import { useState } from "react";
 
 const navItems = [
   { name: "Home", href: "/" },
@@ -14,15 +15,12 @@ const navItems = [
 
 export default function Navbar() {
   const pathname = usePathname();
+  const [isOpen, setIsOpen] = useState(false);
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-slate-800/50 bg-slate-950/85 backdrop-blur-xl text-white">
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8 py-4">
-        <Link
-          href="/"
-          aria-label="Go to Geovasi Home Page"
-          className="flex items-center"
-        >
+        <Link href="/" className="flex items-center">
           <Image
             src="/navbar/logo.png"
             alt="Geovasi Logo"
@@ -42,6 +40,7 @@ export default function Navbar() {
           />
         </Link>
 
+        {/* Desktop */}
         <div className="hidden md:flex items-center gap-2 lg:gap-4">
           {navItems.map((item) => {
             const isActive =
@@ -75,10 +74,38 @@ export default function Navbar() {
           </Link>
         </div>
 
-        <button className="md:hidden rounded-xl border border-slate-700 p-2 text-slate-200 hover:bg-slate-800 transition">
-          <Menu className="h-6 w-6" />
+        {/* Mobile Button */}
+        <button
+          onClick={() => setIsOpen(!isOpen)}
+          className="md:hidden rounded-xl border border-slate-700 p-2 text-slate-200 hover:bg-slate-800 transition"
+        >
+          {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
         </button>
       </nav>
+
+      {/* Mobile Menu */}
+      {isOpen && (
+        <div className="md:hidden border-t border-slate-800 bg-slate-950 px-4 py-4 space-y-3">
+          {navItems.map((item) => (
+            <Link
+              key={item.name}
+              href={item.href}
+              onClick={() => setIsOpen(false)}
+              className="block rounded-lg px-4 py-2 text-slate-200 hover:bg-slate-800"
+            >
+              {item.name}
+            </Link>
+          ))}
+
+          <Link
+            href="/contact"
+            onClick={() => setIsOpen(false)}
+            className="block rounded-lg bg-cyan-500 px-4 py-2 text-center font-semibold text-white hover:bg-cyan-400"
+          >
+            Contact Us
+          </Link>
+        </div>
+      )}
     </header>
   );
 }
